@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MediTrack.Views.HistoryPage">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Label Text="Medication History"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <CollectionView x:Name="HistoryCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="12" Margin="5" BorderColor="LightGray">
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label Text="{Binding Name}"
+                                   FontAttributes="Bold"
+                                   FontSize="18"/>
+
+                            <Label Text="{Binding DisplayDosage}" />
+
+                            <Label Text="{Binding DisplayFrequency}" />
+
+                            <Label Text="{Binding DisplayTime}" />
+
+                            <Label Text="{Binding DisplayStatus}"
+                                   FontAttributes="Bold"/>
+
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>

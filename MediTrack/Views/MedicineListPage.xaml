@@ -1,0 +1,43 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MediTrack.Views.MedicineListPage">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Label Text="Medicine List"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <CollectionView x:Name="MedicineCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="5">
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="{Binding Name}"
+                                   FontSize="18"
+                                   FontAttributes="Bold" />
+
+                            <Label Text="{Binding DisplayDosage}" />
+
+                            <Label Text="{Binding DisplayFrequency}" />
+
+                            <Label Text="{Binding DisplayTime}" />
+                            <Button Text="Edit"
+                                TextColor="Black"
+                                BackgroundColor="Yellow"
+                                Clicked="OnEditClicked"
+                                CommandParameter="{Binding Id}" />
+                            <Button Text="Delete"
+                                BackgroundColor="Red"
+                                TextColor="White"
+                                Clicked="OnDeleteClicked"
+                                CommandParameter="{Binding Id}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

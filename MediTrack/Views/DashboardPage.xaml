@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MediTrack.Views.DashboardPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="MediTrack Dashboard"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Frame Padding="15" BackgroundColor="#F2F2F2" CornerRadius="10">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Today's Summary"
+                           FontAttributes="Bold"
+                           FontSize="18" />
+
+                    <Label x:Name="TotalMedicinesLabel"
+                           Text="Total Medicines: 0" />
+
+                    <Label x:Name="CompletedMedicinesLabel"
+                           Text="Completed: 0" />
+                </VerticalStackLayout>
+            </Frame>
+            <Button Text="Add Medicine"
+                    Clicked="OnAddMedicineClicked" />
+            <Button Text="History"       
+                    Clicked="OnHistoryClicked" />
+            <Button Text="Medicine List"
+                    Clicked="OnMedicineListClicked" />
+
+            <Label Text="Today's Medicines"
+                   FontAttributes="Bold"
+                   FontSize="18" />
+
+            <CollectionView x:Name="TodayMedicineCollection">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="5" BorderColor="LightGray">
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label Text="{Binding Name}"
+                                       FontAttributes="Bold"
+                                       FontSize="18" />
+
+                                <Label Text="{Binding DisplayDosage}" />
+
+                                <Label Text="{Binding DisplayFrequency}" />
+
+                                <Label Text="{Binding DisplayTime}" />
+
+                                <Label Text="{Binding DisplayStatus}" />
+
+                                <Button Text="Mark as Taken"
+                                        Clicked="OnMarkAsTakenClicked"
+                                        CommandParameter="{Binding Id}" />
+
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
